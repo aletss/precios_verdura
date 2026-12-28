@@ -177,7 +177,7 @@ function renderCards(){
   if(q){
     items=items.filter(it=>norm(it.p.name).includes(q) || norm(it.p.id).includes(q));
   }
-  const FRUIT_IDS = ["aguacate", "durazno", "guayaba", "limon", "mandarina", "mango", "manzana", "melon", "naranja", "papaya", "pera", "platano"];
+  const FRUIT_IDS = ["aguacate", "durazno", "fresa", "guayaba", "jicama", "limon", "mandarina", "mango", "manzana", "melon", "naranja", "papaya", "pera", "platano", "pina", "sandia", "toronja"];
   if(D.typeChip==="fruta"){
     items=items.filter(it=>FRUIT_IDS.includes(it.p.id));
   } else if(D.typeChip==="verdura"){
