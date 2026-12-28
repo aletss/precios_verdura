@@ -152,10 +152,6 @@ function renderCards(){
   const saved=JSON.parse(localStorage.getItem("pv_prices")||"{}");
   const q=norm(D.filter);
   
-  let items=d.products.map(p=>{
-    const may=lastValue(p.med);
-    if(may==null) return null;
-    const ref=r1(may*m);
     const hasStored = saved[p.id]!=null && saved[p.id]!=="";
     const val = hasStored ? parseFloat(saved[p.id]) : "";
     const effectiveVal = hasStored ? val : ref;
@@ -170,14 +166,16 @@ function renderCards(){
   if(D.chip==="saved"){
     items=items.filter(it=>it.hasStored);
   } else if(D.chip==="cheap"){
-    items=items.filter(it=>it.hasStored && it.diffPct<0);
+    // Ordenar de más barato a más caro por su precio de referencia de mercado actual
+    items.sort((a,b)=>a.ref - b.ref);
   } else if(D.chip==="expensive"){
-    items=items.filter(it=>it.hasStored && it.diffPct>=20);
+    // Ordenar de más caro a más barato por su precio de referencia de mercado actual
+    items.sort((a,b)=>b.ref - a.ref);
+  } else {
+    // clean name for sorting (ignoring emojis/symbols)
+    const cleanName = name => (name||"").replace(/[\p{Extended_Pictographic}\p{Emoji_Component}\u200d\uFE0F]/gu,"").trim();
+    items.sort((a,b)=>cleanName(a.p.name).localeCompare(cleanName(b.p.name),'es'));
   }
-
-  // clean name for sorting (ignoring emojis/symbols)
-  const cleanName = name => (name||"").replace(/[\p{Extended_Pictographic}\p{Emoji_Component}\u200d\uFE0F]/gu,"").trim();
-  items.sort((a,b)=>cleanName(a.p.name).localeCompare(cleanName(b.p.name),'es'));
   $("mCount").textContent = `${items.length}/${d.products.length}`;
 
   let totalCaptured=0, sumDiffAmt=0;
@@ -212,12 +210,11 @@ function renderCards(){
 
     const update=()=>{
       const raw=inp.value.trim();
-      const price=parseFloat(raw);
+      const price=raw==="" ? ref : parseFloat(raw);
       clr.style.display = raw.length > 0 ? "block" : "none";
 
-      if(raw==="" || isNaN(price)){
-        bot.innerHTML=`<span class='badge n'>Sin capturar</span><div class='small'>Ingresa tu precio en el súper o tianguis</div>`;
-        if(saved[p.id]!=null){delete saved[p.id]; localStorage.setItem("pv_prices",JSON.stringify(saved));}
+      if(raw!=="" && isNaN(price)){
+        bot.innerHTML=`<span class='badge r'>Inválido</span>`;
         updateCartSummary();
         return;
       }
@@ -238,8 +235,14 @@ function renderCards(){
       const dm=price-may, dmp=may?dm/may*100:0;
       const pct=percentile(price,p.med,m);
 
-      totalCaptured++;
-      sumDiffAmt += diff;
+      if(raw!==""){
+        totalCaptured++;
+        sumDiffAmt += diff;
+        saved[p.id]=price;
+        localStorage.setItem("pv_prices",JSON.stringify(saved));
+      } else {
+        if(saved[p.id]!=null){delete saved[p.id]; localStorage.setItem("pv_prices",JSON.stringify(saved));}
+      }
 
       bot.innerHTML=`
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -251,8 +254,6 @@ function renderCards(){
           <div class='small' style='margin-top:4px'>vs mayoreo: ${fmt(dmp)}% (${fmt(dm)} $/kg) · percentil histórico p${Math.round(pct)}</div>
         </details>
       `;
-      saved[p.id]=price;
-      localStorage.setItem("pv_prices",JSON.stringify(saved));
       updateCartSummary();
     };
 
