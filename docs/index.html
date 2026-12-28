@@ -93,6 +93,8 @@ footer{color:var(--muted);font-size:.74rem;margin-top:14px;line-height:1.45}
 </div>
 <div class="chips">
   <button class="chip on" data-chip="all">Todos</button>
+  <button class="chip" data-chip="verdura">Verduras</button>
+  <button class="chip" data-chip="fruta">Frutas</button>
   <button class="chip" data-chip="saved">Con mi precio</button>
   <button class="chip" data-chip="cheap">Más baratos</button>
   <button class="chip" data-chip="expensive">Más caros</button>
@@ -166,8 +168,13 @@ function renderCards(){
   if(q){
     items=items.filter(it=>norm(it.p.name).includes(q) || norm(it.p.id).includes(q));
   }
+  const FRUIT_IDS = ["aguacate", "durazno", "limon", "mandarina", "mango", "manzana", "melon", "naranja", "papaya", "pera", "platano"];
   if(D.chip==="saved"){
     items=items.filter(it=>it.hasStored);
+  } else if(D.chip==="fruta"){
+    items=items.filter(it=>FRUIT_IDS.includes(it.p.id));
+  } else if(D.chip==="verdura"){
+    items=items.filter(it=>!FRUIT_IDS.includes(it.p.id));
   } else if(D.chip==="cheap"){
     // Ordenar de más barato a más caro por su precio de referencia de mercado actual
     items.sort((a,b)=>a.ref - b.ref);

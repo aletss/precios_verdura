@@ -55,3 +55,5 @@ products:
     terms: ["Durazno Amarillo - Primera", "Durazno Melocotón - Primera"]
   - canonical: pera
     terms: ["Pera Mantequilla - Primera", "Pera Lechera - Primera"]
+  - canonical: chayote
+    terms: ["Chayote sin espinas - Primera"]

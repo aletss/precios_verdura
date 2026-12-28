@@ -36,6 +36,7 @@ PRODUCT_NAMES = {
     "pera": "🍐 Pera",
     "platano": "🍌 Plátano",
     "zanahoria": "🥕 Zanahoria",
+    "chayote": "🥔 Chayote",
 }
 
 QUANTILES = {"p05": 0.05, "p25": 0.25, "p75": 0.75, "p95": 0.95}

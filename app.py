@@ -42,6 +42,7 @@ NAMES = {
     "pera": "🍐 Pera",
     "platano": "🍌 Plátano",
     "zanahoria": "🥕 Zanahoria",
+    "chayote": "🥔 Chayote",
 }
 
 st.set_page_config(page_title="Precios verduras MX", page_icon="🥬", layout="wide")
