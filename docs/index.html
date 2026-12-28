@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fafaf8">
+<title>Precios verduras MX</title>
+<style>
+:root{--bg:#fafaf8;--card:#fff;--line:#ececeb;--ink:#1f2937;--muted:#6b7280;--sub:#9ca3af;--green:#1f7a4a;--orange:#e67e22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:12px 12px 28px}
+h1{font-size:1.25rem;margin:0 0 2px}
+h2{font-size:1rem;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:.85rem;margin:0 0 12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.metric .l{color:var(--muted);font-size:.72rem}
+.metric .v{font-weight:700;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-size:.88rem}
+details .body{padding-top:8px}
+input[type=range]{width:100%;accent-color:var(--green)}
+.caption{color:var(--muted);font-size:.76rem;margin:4px 0 0}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tab{flex:1;padding:9px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:inherit;font-weight:600;font-size:.88rem;color:var(--muted);cursor:pointer}
+.tab.on{background:var(--green);color:#fff;border-color:var(--green)}
+.pane{display:none}
+.pane.on{display:block}
+.colhead{display:grid;grid-template-columns:1.25fr 1fr 1.25fr;gap:8px;padding:0 12px 4px;color:var(--muted);font-size:.75rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:1.25fr 1fr 1.25fr;gap:8px;align-items:center}
+.name{font-weight:650;font-size:.96rem;margin-bottom:2px}
+.ref{color:var(--sub);font-size:.75rem;font-style:italic;line-height:1.35}
+label.inp{display:block;color:var(--muted);font-size:.75rem;margin-bottom:3px}
+input[type=number]{width:100%;padding:6px 8px;border:1px solid #dcdcdc;border-radius:8px;font:inherit;font-size:.92rem;background:#fff;color:var(--ink)}
+input[type=number]:focus{outline:2px solid #bbf7d0;border-color:var(--green)}
+.err{color:#b91c1c;font-size:.72rem;margin-top:3px;line-height:1.25;min-height:0}
+.badge{display:inline-block;padding:.2rem .62rem;border-radius:999px;font-weight:700;font-size:.8rem}
+.g{background:#ecfdf3;color:#166534;border:1px solid #bbf7d0}
+.y{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.o{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.r{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.n{background:#f3f4f6;color:#374151;border:1px solid #e5e7eb}
+.diff{font-size:.85rem;font-weight:650;margin-top:4px}
+.small{color:var(--sub);font-size:.72rem;margin-top:2px;line-height:1.3}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+select{padding:8px 10px;border:1px solid #dcdcdc;border-radius:9px;font:inherit;font-size:.9rem;background:#fff;color:var(--ink);flex:1;min-width:150px}
+.toggle{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px 6px;position:relative}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:rgba(31,41,55,.94);color:#fff;border-radius:8px;padding:6px 8px;font-size:.72rem;line-height:1.4;white-space:nowrap;display:none;z-index:2}
+footer{color:var(--muted);font-size:.74rem;margin-top:14px;line-height:1.45}
+@media (max-width:640px){
+  .wrap{padding:8px 7px 24px}
+  .card{padding:8px 7px;gap:5px;grid-template-columns:1.2fr .95fr 1.2fr;margin-bottom:6px}
+  .colhead{padding:0 7px 4px;gap:5px;font-size:.68rem}
+  .name{font-size:.85rem}
+  .ref{font-size:.67rem}
+  label.inp{font-size:.67rem}
+  input[type=number]{padding:5px 5px;font-size:.85rem}
+  .badge{font-size:.7rem;padding:.16rem .45rem}
+  .diff{font-size:.75rem}
+  .small{font-size:.65rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Precios de frutas y verduras</h1>
+<p class="subtitle">Compara tu precio en el súper o tianguis contra el mercado (estimado) y el mayoreo de las centrales de abasto.</p>
+<div class="metrics">
+<div class="metric"><div class="l">Última fecha</div><div class="v" id="mDate">—</div></div>
+<div class="metric"><div class="l">Productos</div><div class="v" id="mCount">—</div></div>
+<div class="metric"><div class="l">Factor mercado</div><div class="v" id="mFactor">—</div></div>
+</div>
+<details><summary>Ajustes</summary><div class="body">
+<label class="caption" for="markup">Factor mayoreo → mercado: <b id="markupVal">1.35</b></label>
+<input id="markup" type="range" min="1.10" max="1.80" step="0.05" value="1.35">
+<p class="caption">Referencia: comparativos Profeco/CEDA muestran menudeo ~10-45% arriba de central; verdulerías usan margen bruto ~35-50% con merma. Ajusta según tu zona.</p>
+<p class="caption">Semáforo vs precio al mercado estimado: Barato &lt; 0%, Normal 0-20%, Caro 20-35%, Muy caro ≥ 35%.</p>
+</div></details>
+<div class="tabs">
+<button class="tab on" id="tabCompare">Comparar mi precio</button>
+<button class="tab" id="tabChart">Gráficas</button>
+</div>
+<section class="pane on" id="paneCompare">
+<div class="colhead"><span>Producto</span><span>Tu precio ($/kg)</span><span>Resultado vs mercado</span></div>
+<div id="cards"></div>
+</section>
+<section class="pane" id="paneChart">
+<div class="controls">
+<select id="product"></select>
+<label class="toggle"><input type="checkbox" id="showPublic" checked> Mostrar estimación al mercado</label>
+</div>
+<div class="metrics" id="chartMetrics"></div>
+<div class="chartbox"><div class="tip" id="tip"></div><svg id="chart" viewBox="0 0 720 340"></svg></div>
+</section>
+<footer id="foot"></footer>
+</div>
+<script>
+const D = {data:null, markup:1.35};
+const $ = id => document.getElementById(id);
+const fmt = v => (v>=0?"+":"") + v.toFixed(1);
+const r1 = v => Math.round(v*10)/10;
+
+function lastValue(arr){for(let i=arr.length-1;i>=0;i--){if(arr[i]!=null)return arr[i];}return null;}
+function lastIdx(arr){for(let i=arr.length-1;i>=0;i--){if(arr[i]!=null)return i;}return -1;}
+
+function classify(price,ref){
+  if(!(ref>0)||!(price>0))return["Sin dato","n"];
+  const d=(price-ref)/ref*100;
+  if(d<0)return["Barato","g"];
+  if(d<20)return["Normal","y"];
+  if(d<35)return["Caro","o"];
+  return["Muy caro","r"];
+}
+
+function percentile(price,arr,markup){
+  let le=0,tot=0;
+  for(const v of arr){if(v!=null){tot++;if(v*markup<=price)le++;}}
+  return tot?le/tot*100:0;
+}
+
+function renderCards(){
+  const d=D.data, m=D.markup, cards=$("cards");
+  cards.innerHTML="";
+  const saved=JSON.parse(localStorage.getItem("pv_prices")||"{}");
+  for(const p of d.products){
+    const may=lastValue(p.med);
+    if(may==null)continue;
+    const ref=r1(may*m);
+    const key="pv_"+p.id;
+    const val=saved[p.id]!=null?saved[p.id]:ref;
+    const card=document.createElement("div");card.className="card";
+    const c1=document.createElement("div");
+    c1.innerHTML="<div class='name'></div><div class='ref'></div>";
+    c1.querySelector(".name").textContent=p.name;
+    c1.querySelector(".ref").textContent=`Ref. hoy estimado: $${ref.toFixed(1)}/kg · mayoreo $${may.toFixed(1)}/kg`;
+    const c2=document.createElement("div");
+    c2.innerHTML="<label class='inp'>Tu precio $/kg</label><input type='number' min='0' step='0.5'><div class='err'></div>";
+    const inp=c2.querySelector("input");inp.value=val;inp.id=key;
+    const err=c2.querySelector(".err");
+    const c3=document.createElement("div");
+    card.append(c1,c2,c3);
+    const update=()=>{
+      const price=parseFloat(inp.value);
+      if(!(price>0))err.textContent="Ingresa un precio mayor a 0.";
+      else if(price>ref*3||price<ref*0.2)err.textContent="¿Seguro? Revisa el precio, está muy fuera de rango.";
+      else err.textContent="";
+      const [label,cls]=classify(price,ref);
+      if(!(price>0)){
+        c3.innerHTML=`<span class='badge ${cls}'>${label}</span><div class='small'>Captura tu precio para comparar</div>`;
+      } else {
+        const diff=price-ref, dp=ref?diff/ref*100:0;
+        const dm=price-may, dmp=may?dm/may*100:0;
+        const pct=percentile(price,p.med,m);
+        c3.innerHTML=`<span class='badge ${cls}'>${label}</span><div class='diff'>${fmt(dp)}% · ${fmt(diff)} $/kg vs mercado</div><div class='small'>vs mayoreo: ${fmt(dmp)}% · ${fmt(dm)} $/kg<br>p${Math.round(pct)} del histórico estimado</div>`;
+      }
+      if(price>0){saved[p.id]=price;localStorage.setItem("pv_prices",JSON.stringify(saved));}
+    };
+    inp.addEventListener("input",update);
+    update();
+    cards.append(card);
+  }
+}
+
+function renderChart(){
+  const d=D.data,m=D.markup,sel=$("product"),id=sel.value;
+  const p=d.products.find(x=>x.id===id);
+  if(!p)return;
+  const show=$("showPublic").checked;
+  const idxs=d.dates.map((_,i)=>i).filter(i=>p.med[i]!=null);
+  if(!idxs.length)return;
+  const lastI=idxs[idxs.length-1], may=p.med[lastI];
+  $("chartMetrics").innerHTML=
+    `<div class="metric"><div class="l">Mediana mayoreo</div><div class="v">$${may.toFixed(1)}/kg</div></div>`+
+    `<div class="metric"><div class="l">Mercado estimado</div><div class="v">$${(may*m).toFixed(1)}/kg</div></div>`+
+    `<div class="metric"><div class="l">IQR hoy</div><div class="v">$${(p.p25[lastI]??may).toFixed(1)}-$${(p.p75[lastI]??may).toFixed(1)}</div></div>`;
+
+  const W=720,H=340,L=46,R=52,T=16,B=28;
+  const vals=[];
+  for(const i of idxs){for(const k of ["p05","p25","med","p75","p95"]){if(p[k][i]!=null){vals.push(p[k][i]);if(show)vals.push(p[k][i]*m);}}}
+  const ymax=Math.max(...vals)*1.05||1;
+  const x=i=>L+(idxs.length<2?0:(i-idxs[0])/(idxs[idxs.length-1]-idxs[0]))*(W-L-R);
+  const y=v=>H-B-(v/ymax)*(H-B-T);
+  const path=(key,fac=1)=>idxs.filter(i=>p[key][i]!=null).map((i,n)=>`${n?"L":"M"}${x(i).toFixed(1)} ${y(p[key][i]*fac).toFixed(1)}`).join(" ");
+  const band=(a,b,fill)=>{
+    const up=idxs.filter(i=>p[b][i]!=null).map(i=>`${x(i).toFixed(1)} ${y(p[b][i]).toFixed(1)}`);
+    const dn=idxs.filter(i=>p[a][i]!=null).reverse().map(i=>`${x(i).toFixed(1)} ${y(p[a][i]).toFixed(1)}`);
+    return up.length&&dn.length?`<path d="M${up.join(" L")} L${dn.join(" L")} Z" fill="${fill}"/>`:"";
+  };
+  let g="";
+  for(let t=0;t<=4;t++){const v=ymax*t/4,yy=y(v);g+=`<line x1="${L}" y1="${yy.toFixed(1)}" x2="${W-R}" y2="${yy.toFixed(1)}" stroke="#f0f0ef"/><text x="${L-6}" y="${(yy+3).toFixed(1)}" text-anchor="end" font-size="10" fill="#9ca3af">${v.toFixed(0)}</text>`;}
+  const sv=$("chart");
+  sv.innerHTML=g+band("p05","p95","rgba(39,174,96,0.10)")+band("p25","p75","rgba(39,174,96,0.22)")+
+    `<path d="${path("med")}" fill="none" stroke="#1f7a4a" stroke-width="2.5"/>`+
+    (show?`<path d="${path("med",m)}" fill="none" stroke="#e67e22" stroke-width="2.2"/>`:"")+
+    `<line id="cross" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="#6b7280" stroke-dasharray="3 3" opacity="0"/>`+
+    `<circle id="dot" r="4" fill="#1f7a4a" opacity="0"/>`+
+    `<text x="${W-R+4}" y="${(y(show?may*m:may)+4).toFixed(1)}" font-size="11" font-weight="700" fill="${show?"#e67e22":"#1f7a4a"}"> $${(show?may*m:may).toFixed(1)}</text>`+
+    `<text x="${L}" y="${H-8}" font-size="10" fill="#9ca3af">${d.dates[idxs[0]]}</text>`+
+    `<text x="${W-R}" y="${H-8}" text-anchor="end" font-size="10" fill="#9ca3af">${d.dates[lastI]}</text>`;
+
+  const overlay=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  overlay.setAttribute("x",L);overlay.setAttribute("y",T);overlay.setAttribute("width",W-L-R);overlay.setAttribute("height",H-B-T);overlay.setAttribute("fill","transparent");
+  sv.appendChild(overlay);
+  const tip=$("tip"),cross=sv.querySelector("#cross"),dot=sv.querySelector("#dot");
+  const hover=ev=>{
+    const bb=sv.getBoundingClientRect();
+    const cx=(ev.clientX-bb.left)/bb.width*W;
+    let best=idxs[0],bd=1e9;
+    for(const i of idxs){const dd=Math.abs(x(i)-cx);if(dd<bd){bd=dd;best=i;}}
+    const xx=x(best),yy=y(p.med[best]*(show?m:1));
+    cross.setAttribute("x1",xx);cross.setAttribute("x2",xx);cross.setAttribute("opacity","1");
+    dot.setAttribute("cx",xx);dot.setAttribute("cy",yy);dot.setAttribute("opacity","1");
+    tip.style.display="block";
+    tip.style.left=Math.min(Math.max(xx/W*bb.width-60,4),bb.width-160)+"px";
+    tip.style.top=Math.max(yy/H*bb.height-52,4)+"px";
+    tip.innerHTML=`${d.dates[best]}<br>Mediana: $${p.med[best].toFixed(1)}<br>Mercado est.: $${(p.med[best]*m).toFixed(1)}<br>p25-p75: $${(p.p25[best]??0).toFixed(1)}-$${(p.p75[best]??0).toFixed(1)}<br>p05-p95: $${(p.p05[best]??0).toFixed(1)}-$${(p.p95[best]??0).toFixed(1)}`;
+  };
+  overlay.addEventListener("pointermove",hover);
+  overlay.addEventListener("pointerdown",hover);
+  overlay.addEventListener("pointerleave",()=>{tip.style.display="none";cross.setAttribute("opacity","0");dot.setAttribute("opacity","0");});
+}
+
+function init(){
+  const stored=parseFloat(localStorage.getItem("pv_markup"));
+  if(stored>=1.10&&stored<=1.80)D.markup=stored;
+  $("markup").value=D.markup;
+  $("markupVal").textContent=D.markup.toFixed(2);
+  $("mFactor").textContent="x"+D.markup.toFixed(2);
+  $("markup").addEventListener("input",e=>{
+    D.markup=parseFloat(e.target.value);
+    localStorage.setItem("pv_markup",D.markup);
+    $("markupVal").textContent=D.markup.toFixed(2);
+    $("mFactor").textContent="x"+D.markup.toFixed(2);
+    renderCards();renderChart();
+  });
+  $("tabCompare").onclick=()=>{setTab("Compare");};
+  $("tabChart").onclick=()=>{setTab("Chart");renderChart();};
+  $("showPublic").onchange=renderChart;
+  $("product").onchange=renderChart;
+  fetch("./data/resumen.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{
+    D.data=data;
+    $("mDate").textContent=data.last_date||"—";
+    $("mCount").textContent=data.products.length;
+    $("foot").textContent=`Fuente: SNIIM/SE (mayoreo). Rango: ${data.min_date} a ${data.last_date}. 'Mercado estimado' = mayoreo x ${D.markup.toFixed(2)} (heurística, no es precio observado). Actualizado: ${data.updated_at}.`;
+    $("product").innerHTML=data.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
+    if([...$("product").options].some(o=>o.value==="jitomate"))$("product").value="jitomate";
+    renderCards();renderChart();
+  }).catch(e=>{$("cards").innerHTML=`<p class="err">No se pudo cargar data/resumen.json: ${e.message}</p>`;});
+}
+function setTab(name){
+  for(const t of ["Compare","Chart"]){
+    $("tab"+t).classList.toggle("on",t===name);
+    $("pane"+t).classList.toggle("on",t===name);
+  }
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Mercados de destino SNIIM (principales centrales de abasto) - v1
+# Nombres deben coincidir con el catálogo SNIIM (ddlDestino).
+markets:
+  - name: "DF: Central de Abasto de Iztapalapa DF"
+    city: "Ciudad de México"
+  - name: "Jalisco: Mercado Felipe Ángeles de Guadalajara"
+    city: "Guadalajara"
+  - name: "Nuevo León: Mercado de Abasto \"Estrella\" de San Nicolás de los Garza"
+    city: "Monterrey"
+  - name: "Puebla: Central de Abasto de Puebla"
+    city: "Puebla"
+  - name: "Baja California : Central de Abasto INDIA, Tijuana"
+    city: "Tijuana"

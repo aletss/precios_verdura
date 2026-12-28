@@ -1,0 +1,28 @@
+# Configuración general
+timezone: America/Mexico_City
+currency: MXN
+
+# Fuentes habilitadas (v1: sniim)
+sources:
+  - sniim
+
+# SNIIM
+sniim:
+  base_url: "https://www.economia-sniim.gob.mx/nuevo"
+  endpoint: "/Consultas/MercadosNacionales/PreciosDeMercado/Agricolas/ConsultaFrutasYHortalizas.aspx?SubOpcion=4"
+  rate_limit_seconds: 1.0
+  timeout_seconds: 30
+  retries: 3
+  user_agent: "precios-verduras/0.1 (+https://github.com/local/precios_verduras; contacto=local)"
+
+storage:
+  sqlite_path: "data/precios.sqlite"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+
+# Precio sugerido al público (estimación a partir del mayoreo SNIIM)
+# Referencias: comparativos Profeco/CEDA (menudeo ~10-45% sobre central para frutas/verduras),
+# margen bruto verdulería ~35-50% con merma 8-20%. Se usa 1.35 como punto medio práctico.
+# Es estimación (no precio observado) y varía por ciudad/producto/formato.
+analysis:
+  public_price_markup: 1.35

@@ -1,0 +1,33 @@
+name: daily-prices
+
+on:
+  schedule:
+    - cron: "30 14 * * *" # 08:30 America/Mexico_City approx (UTC)
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -e .
+      - name: Run daily ingest (SNIIM)
+        run: python -m precios_verduras.cli daily --source sniim --days 7
+      - name: Aggregate
+        run: |
+          python -m precios_verduras.cli aggregate --period day
+          python -m precios_verduras.cli aggregate --period week
+          python -m precios_verduras.cli aggregate --period month
+      - name: Commit processed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/processed || true
+          git diff --cached --quiet || git commit -m "chore(data): daily price update"
+          git push || true

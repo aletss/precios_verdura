@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Data (raw/db exports are regenerated)
+data/
+!data/.gitkeep
+# Public summary for GitHub Pages
+!docs/data/
+!docs/data/resumen.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.sqlite
+*.db

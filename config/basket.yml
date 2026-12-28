@@ -1,0 +1,33 @@
+# Canasta básica v1 (nombres canónicos -> términos de búsqueda SNIIM)
+# Términos deben coincidir (contener) nombres reales del catálogo SNIIM.
+products:
+  - canonical: jitomate
+    terms: ["Tomate Saladette - Primera", "Tomate Bola - Primera"]
+  - canonical: cebolla
+    terms: ["Cebolla Bola - Primera"]
+  - canonical: papa
+    terms: ["Papa Alpha - Primera", "Papa Blanca - Primera"]
+  - canonical: chile_serrano
+    terms: ["Chile Serrano - Primera"]
+  - canonical: chile_jalapeno
+    terms: ["Chile Jalapeño - Primera"]
+  - canonical: limon
+    terms: ["Limón s/semilla - Primera", "Limón c/semilla # 5 - Primera", "Limón c/semilla # 4 - Primera"]
+  - canonical: aguacate
+    terms: ["Aguacate Hass - Primera"]
+  - canonical: platano
+    terms: ["Plátano Tabasco - Primera"]
+  - canonical: manzana
+    terms: ["Manzana Golden Delicious - Primera"]
+  - canonical: naranja
+    terms: ["Naranja Valencia mediana - Primera", "Naranja Valencia grande - Primera", "Naranja Valencia chica - Primera"]
+  - canonical: zanahoria
+    terms: ["Zanahoria Mediana - Primera", "Zanahoria leña - Primera"]
+  - canonical: lechuga
+    terms: ["Lechuga Romanita grande - Primera", "Lechuga Orejona grande - Primera"]
+  - canonical: calabacita
+    terms: ["Calabacita Italiana - Primera"]
+  - canonical: pepino
+    terms: ["Pepino - Primera"]
+  - canonical: nopal
+    terms: ["Nopal - Primera"]
