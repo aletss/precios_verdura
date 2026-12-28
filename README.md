@@ -1,5 +1,7 @@
 # Precios Verduras y Frutas (MX)
 
+**Ver app:** https://aletss.github.io/precios_verdura/
+
 Proyecto para recopilar, normalizar y analizar precios diarios (y agregados semanales/mensuales) de verduras y frutas en México, usando **fuentes públicas y reales** del gobierno y mercados.
 
 ## Objetivo
