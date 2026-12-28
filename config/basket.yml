@@ -57,3 +57,9 @@ products:
     terms: ["Pera Mantequilla - Primera", "Pera Lechera - Primera"]
   - canonical: chayote
     terms: ["Chayote sin espinas - Primera"]
+  - canonical: ajo
+    terms: ["Ajo Blanco - Primera"]
+  - canonical: guayaba
+    terms: ["Guayaba - Primera"]
+  - canonical: camote
+    terms: ["Camote morado - Primera", "Camote amarillo - Primera"]
