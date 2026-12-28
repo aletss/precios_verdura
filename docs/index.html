@@ -157,10 +157,11 @@ function renderCards(){
     if(may==null) return null;
     const ref=r1(may*m);
     const hasStored = saved[p.id]!=null && saved[p.id]!=="";
-    const val = hasStored ? parseFloat(saved[p.id]) : ref;
-    const diffPct = ref ? ((val-ref)/ref*100) : 0;
+    const val = hasStored ? parseFloat(saved[p.id]) : "";
+    const effectiveVal = hasStored ? val : ref;
+    const diffPct = ref ? ((effectiveVal-ref)/ref*100) : 0;
     const [label,cls]=classify(hasStored?val:0,ref);
-    return {p, may, ref, val, hasStored, diffPct, label, cls};
+    return {p, may, ref, val, effectiveVal, hasStored, diffPct, label, cls};
   }).filter(Boolean);
 
   if(q){
@@ -174,14 +175,15 @@ function renderCards(){
     items=items.filter(it=>it.hasStored && it.diffPct>=20);
   }
 
-  // default sort by name
-  items.sort((a,b)=>a.p.name.localeCompare(b.p.name,'es'));
+  // clean name for sorting (ignoring emojis/symbols)
+  const cleanName = name => (name||"").replace(/[\p{Extended_Pictographic}\p{Emoji_Component}\u200d\uFE0F]/gu,"").trim();
+  items.sort((a,b)=>cleanName(a.p.name).localeCompare(cleanName(b.p.name),'es'));
   $("mCount").textContent = `${items.length}/${d.products.length}`;
 
   let totalCaptured=0, sumDiffAmt=0;
 
   for(const it of items){
-    const {p, may, ref, val, hasStored} = it;
+    const {p, may, ref, val, effectiveVal, hasStored} = it;
     const key="pv_"+p.id;
     const card=document.createElement("div");card.className="card";
 
@@ -203,6 +205,7 @@ function renderCards(){
     const inp=mid.querySelector("input");
     const clr=mid.querySelector(".clear-btn");
     const err=mid.querySelector(".err");
+    inp.placeholder = `Ref: $${ref.toFixed(1)}`;
 
     // Bottom comparison result
     const bot=document.createElement("div");bot.className="card-bot";

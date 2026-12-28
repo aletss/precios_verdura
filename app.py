@@ -37,7 +37,7 @@ NAMES = {
     "naranja": "🍊 Naranja",
     "nopal": "🌵 Nopal",
     "papa": "🥔 Papa",
-    "papaya": "🧡 Papaya",
+    "papaya": "🍈 Papaya",
     "pepino": "🥒 Pepino",
     "pera": "🍐 Pera",
     "platano": "🍌 Plátano",
