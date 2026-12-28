@@ -176,7 +176,7 @@ function renderCards(){
 
   // default sort by name
   items.sort((a,b)=>a.p.name.localeCompare(b.p.name,'es'));
-  $("mCount">0 && $("mCount")).textContent = `${items.length}/${d.products.length}`;
+  $("mCount").textContent = `${items.length}/${d.products.length}`;
 
   let totalCaptured=0, sumDiffAmt=0;
 
