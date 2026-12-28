@@ -150,8 +150,10 @@ function renderCards(){
   const d=D.data, m=D.markup, cards=$("cards");
   cards.innerHTML="";
   const saved=JSON.parse(localStorage.getItem("pv_prices")||"{}");
-  const q=norm(D.filter);
-  
+  let items=d.products.map(p=>{
+    const may=lastValue(p.med);
+    if(may==null) return null;
+    const ref=r1(may*m);
     const hasStored = saved[p.id]!=null && saved[p.id]!=="";
     const val = hasStored ? parseFloat(saved[p.id]) : "";
     const effectiveVal = hasStored ? val : ref;
