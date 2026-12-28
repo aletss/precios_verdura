@@ -31,3 +31,27 @@ products:
     terms: ["Pepino - Primera"]
   - canonical: nopal
     terms: ["Nopal - Primera"]
+  - canonical: chile_morron
+    terms: ["Chile Pimiento morrón - Primera"]
+  - canonical: champinon
+    terms: ["Champiñón - Primera"]
+  - canonical: col
+    terms: ["Col mediana - Primera", "Col grande - Primera"]
+  - canonical: coliflor
+    terms: ["Coliflor mediana - Primera", "Coliflor grande - Primera"]
+  - canonical: espinaca
+    terms: ["Espinaca - Primera"]
+  - canonical: cilantro
+    terms: ["Cilantro - Primera"]
+  - canonical: mandarina
+    terms: ["Mandarina - Primera", "Mandarina Tangerina - Primera"]
+  - canonical: melon
+    terms: ["Melón Cantaloupe # 14 - Primera", "Melon Cantaloupe # 14 - Primera"]
+  - canonical: papaya
+    terms: ["Papaya Maradol - Primera"]
+  - canonical: mango
+    terms: ["Mango Ataulfo - Primera", "Mango Manila - Primera"]
+  - canonical: durazno
+    terms: ["Durazno Amarillo - Primera", "Durazno Melocotón - Primera"]
+  - canonical: pera
+    terms: ["Pera Mantequilla - Primera", "Pera Lechera - Primera"]

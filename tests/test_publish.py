@@ -38,7 +38,7 @@ def test_build_public_payload_uses_markup_and_quantiles() -> None:
     assert payload["dates"] == ["2026-12-20", "2026-12-21"]
     assert payload["markup"] == 1.35
     aguacate = next(p for p in payload["products"] if p["id"] == "aguacate")
-    assert aguacate["name"] == "Aguacate"
+    assert aguacate["name"] == "🥑 Aguacate"
     assert aguacate["med"] == [32.0, 35.0]
     assert aguacate["p05"][0] is not None and aguacate["p05"][0] <= 32.0
     assert aguacate["p95"][0] is not None and aguacate["p95"][0] >= 33.0

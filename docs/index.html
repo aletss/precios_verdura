@@ -6,13 +6,12 @@
 <meta name="theme-color" content="#fafaf8">
 <title>Precios verduras MX</title>
 <style>
-:root{--bg:#fafaf8;--card:#fff;--line:#ececeb;--ink:#1f2937;--muted:#6b7280;--sub:#9ca3af;--green:#1f7a4a;--orange:#e67e22}
+:root{--bg:#fafaf8;--card:#fff;--line:#e5e7eb;--ink:#1f2937;--muted:#4b5563;--sub:#9ca3af;--green:#1f7a4a;--orange:#e67e22}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:12px 12px 28px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:70px}
+.wrap{max-width:760px;margin:0 auto;padding:12px 12px 28px}
 h1{font-size:1.25rem;margin:0 0 2px}
-h2{font-size:1rem;margin:0 0 8px}
-.subtitle{color:var(--muted);font-size:.85rem;margin:0 0 12px}
+.subtitle{color:var(--muted);font-size:.85rem;margin:0 0 10px}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 .metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .metric .l{color:var(--muted);font-size:.72rem}
@@ -22,45 +21,50 @@ summary{cursor:pointer;font-weight:600;font-size:.88rem}
 details .body{padding-top:8px}
 input[type=range]{width:100%;accent-color:var(--green)}
 .caption{color:var(--muted);font-size:.76rem;margin:4px 0 0}
-.tabs{display:flex;gap:6px;margin-bottom:10px}
-.tab{flex:1;padding:9px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:inherit;font-weight:600;font-size:.88rem;color:var(--muted);cursor:pointer}
+.tabs-sticky{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:10;display:flex;gap:6px;margin-bottom:10px}
+.tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:inherit;font-weight:600;font-size:.88rem;color:var(--muted);cursor:pointer;text-align:center}
 .tab.on{background:var(--green);color:#fff;border-color:var(--green)}
 .pane{display:none}
 .pane.on{display:block}
-.colhead{display:grid;grid-template-columns:1.25fr 1fr 1.25fr;gap:8px;padding:0 12px 4px;color:var(--muted);font-size:.75rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:1.25fr 1fr 1.25fr;gap:8px;align-items:center}
-.name{font-weight:650;font-size:.96rem;margin-bottom:2px}
-.ref{color:var(--sub);font-size:.75rem;font-style:italic;line-height:1.35}
-label.inp{display:block;color:var(--muted);font-size:.75rem;margin-bottom:3px}
-input[type=number]{width:100%;padding:6px 8px;border:1px solid #dcdcdc;border-radius:8px;font:inherit;font-size:.92rem;background:#fff;color:var(--ink)}
-input[type=number]:focus{outline:2px solid #bbf7d0;border-color:var(--green)}
-.err{color:#b91c1c;font-size:.72rem;margin-top:3px;line-height:1.25;min-height:0}
-.badge{display:inline-block;padding:.2rem .62rem;border-radius:999px;font-weight:700;font-size:.8rem}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;-webkit-overflow-scrolling:touch}
+.chip{padding:6px 12px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.name{font-weight:700;font-size:1.02rem;color:var(--ink)}
+.ref{color:var(--muted);font-size:.78rem;margin-top:2px}
+.input-row{position:relative;display:flex;align-items:center}
+input[type=text],input[type=number]{width:100%;padding:10px 36px 10px 12px;border:1px solid #dcdcdc;border-radius:10px;font:inherit;font-size:1.05rem;background:#fff;color:var(--ink);height:48px}
+input:focus{outline:2px solid #bbf7d0;border-color:var(--green)}
+.clear-btn{position:absolute;right:10px;background:none;border:none;color:var(--sub);font-size:1.1rem;cursor:pointer;padding:4px;display:none}
+.clear-btn:hover{color:var(--ink)}
+.err{color:#b91c1c;font-size:.75rem;line-height:1.25}
+.badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-weight:700;font-size:.78rem;white-space:nowrap}
 .g{background:#ecfdf3;color:#166534;border:1px solid #bbf7d0}
 .y{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
 .o{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
 .r{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
 .n{background:#f3f4f6;color:#374151;border:1px solid #e5e7eb}
-.diff{font-size:.85rem;font-weight:650;margin-top:4px}
-.small{color:var(--sub);font-size:.72rem;margin-top:2px;line-height:1.3}
-.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.card-bot{display:flex;flex-direction:column;gap:4px;border-top:1px solid #f3f4f6;padding-top:8px}
+.diff{font-size:.9rem;font-weight:700}
+.diff.g{color:#166534}
+.diff.r{color:#b91c1c}
+.diff.y{color:#92400e}
+.small{color:var(--muted);font-size:.75rem;line-height:1.35}
+details.card-details{background:none;border:none;padding:0;margin:0}
+details.card-details summary{font-size:.75rem;color:var(--muted);font-weight:600}
 select{padding:8px 10px;border:1px solid #dcdcdc;border-radius:9px;font:inherit;font-size:.9rem;background:#fff;color:var(--ink);flex:1;min-width:150px}
 .toggle{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
 .chartbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px 6px;position:relative}
 svg{display:block;width:100%;height:auto;touch-action:pan-y}
 .tip{position:absolute;pointer-events:none;background:rgba(31,41,55,.94);color:#fff;border-radius:8px;padding:6px 8px;font-size:.72rem;line-height:1.4;white-space:nowrap;display:none;z-index:2}
+.floating-cart{position:fixed;bottom:0;left:0;right:0;background:rgba(31,41,55,.96);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;box-shadow:0 -4px 12px rgba(0,0,0,.15);z-index:100;backdrop-filter:blur(8px)}
+.floating-cart b{color:#6ee7b7}
 footer{color:var(--muted);font-size:.74rem;margin-top:14px;line-height:1.45}
-@media (max-width:640px){
-  .wrap{padding:8px 7px 24px}
-  .card{padding:8px 7px;gap:5px;grid-template-columns:1.2fr .95fr 1.2fr;margin-bottom:6px}
-  .colhead{padding:0 7px 4px;gap:5px;font-size:.68rem}
-  .name{font-size:.85rem}
-  .ref{font-size:.67rem}
-  label.inp{font-size:.67rem}
-  input[type=number]{padding:5px 5px;font-size:.85rem}
-  .badge{font-size:.7rem;padding:.16rem .45rem}
-  .diff{font-size:.75rem}
-  .small{font-size:.65rem}
+@media(min-width:640px){
+  .card{display:grid;grid-template-columns:1.3fr 1.1fr 1.2fr;align-items:center;gap:12px}
+  .card-bot{border-top:none;padding-top:0}
 }
 </style>
 </head>
@@ -69,22 +73,30 @@ footer{color:var(--muted);font-size:.74rem;margin-top:14px;line-height:1.45}
 <h1>Precios de frutas y verduras</h1>
 <p class="subtitle">Compara tu precio en el súper o tianguis contra el mercado (estimado) y el mayoreo de las centrales de abasto.</p>
 <div class="metrics">
-<div class="metric"><div class="l">Última fecha</div><div class="v" id="mDate">—</div></div>
+<div class="metric"><div class="l" id="mDateLabel">Última fecha</div><div class="v" id="mDate">—</div></div>
 <div class="metric"><div class="l">Productos</div><div class="v" id="mCount">—</div></div>
 <div class="metric"><div class="l">Factor mercado</div><div class="v" id="mFactor">—</div></div>
 </div>
-<details><summary>Ajustes</summary><div class="body">
+<details><summary>Ajustes de factor y semáforo</summary><div class="body">
 <label class="caption" for="markup">Factor mayoreo → mercado: <b id="markupVal">1.35</b></label>
 <input id="markup" type="range" min="1.10" max="1.80" step="0.05" value="1.35">
 <p class="caption">Referencia: comparativos Profeco/CEDA muestran menudeo ~10-45% arriba de central; verdulerías usan margen bruto ~35-50% con merma. Ajusta según tu zona.</p>
 <p class="caption">Semáforo vs precio al mercado estimado: Barato &lt; 0%, Normal 0-20%, Caro 20-35%, Muy caro ≥ 35%.</p>
 </div></details>
-<div class="tabs">
+<div class="tabs-sticky">
 <button class="tab on" id="tabCompare">Comparar mi precio</button>
 <button class="tab" id="tabChart">Gráficas</button>
 </div>
 <section class="pane on" id="paneCompare">
-<div class="colhead"><span>Producto</span><span>Tu precio ($/kg)</span><span>Resultado vs mercado</span></div>
+<div class="controls" style="margin-bottom:6px">
+  <input id="filter" type="search" placeholder="🔍 Filtrar producto (ej. lim, aguacate...)" style="flex:1;min-width:140px;padding:10px 12px;border:1px solid #dcdcdc;border-radius:10px;font:inherit;font-size:.9rem;background:#fff;color:var(--ink);height:44px">
+</div>
+<div class="chips">
+  <button class="chip on" data-chip="all">Todos</button>
+  <button class="chip" data-chip="saved">Con mi precio</button>
+  <button class="chip" data-chip="cheap">Más baratos</button>
+  <button class="chip" data-chip="expensive">Más caros</button>
+</div>
 <div id="cards"></div>
 </section>
 <section class="pane" id="paneChart">
@@ -97,14 +109,27 @@ footer{color:var(--muted);font-size:.74rem;margin-top:14px;line-height:1.45}
 </section>
 <footer id="foot"></footer>
 </div>
+<div class="floating-cart" id="floatingCart" style="display:none">
+  <span id="cartCount">0 capturados</span>
+  <span id="cartDiff">—</span>
+</div>
 <script>
-const D = {data:null, markup:1.35};
+const D = {data:null, markup:1.35, filter:"", chip:"all"};
 const $ = id => document.getElementById(id);
 const fmt = v => (v>=0?"+":"") + v.toFixed(1);
 const r1 = v => Math.round(v*10)/10;
+const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function daysAgoLabel(dateStr){
+  if(!dateStr)return "";
+  const d=new Date(dateStr+"T00:00:00");
+  const now=new Date(); now.setHours(0,0,0,0);
+  const n=Math.round((now-d)/86400000);
+  if(n<=0) return "hoy";
+  if(n===1) return "hace 1 día";
+  return "hace "+n+" días";
+}
 
 function lastValue(arr){for(let i=arr.length-1;i>=0;i--){if(arr[i]!=null)return arr[i];}return null;}
-function lastIdx(arr){for(let i=arr.length-1;i>=0;i--){if(arr[i]!=null)return i;}return -1;}
 
 function classify(price,ref){
   if(!(ref>0)||!(price>0))return["Sin dato","n"];
@@ -125,43 +150,153 @@ function renderCards(){
   const d=D.data, m=D.markup, cards=$("cards");
   cards.innerHTML="";
   const saved=JSON.parse(localStorage.getItem("pv_prices")||"{}");
-  for(const p of d.products){
+  const q=norm(D.filter);
+  
+  let items=d.products.map(p=>{
     const may=lastValue(p.med);
-    if(may==null)continue;
+    if(may==null) return null;
     const ref=r1(may*m);
+    const hasStored = saved[p.id]!=null && saved[p.id]!=="";
+    const val = hasStored ? parseFloat(saved[p.id]) : ref;
+    const diffPct = ref ? ((val-ref)/ref*100) : 0;
+    const [label,cls]=classify(hasStored?val:0,ref);
+    return {p, may, ref, val, hasStored, diffPct, label, cls};
+  }).filter(Boolean);
+
+  if(q){
+    items=items.filter(it=>norm(it.p.name).includes(q) || norm(it.p.id).includes(q));
+  }
+  if(D.chip==="saved"){
+    items=items.filter(it=>it.hasStored);
+  } else if(D.chip==="cheap"){
+    items=items.filter(it=>it.hasStored && it.diffPct<0);
+  } else if(D.chip==="expensive"){
+    items=items.filter(it=>it.hasStored && it.diffPct>=20);
+  }
+
+  // default sort by name
+  items.sort((a,b)=>a.p.name.localeCompare(b.p.name,'es'));
+  $("mCount">0 && $("mCount")).textContent = `${items.length}/${d.products.length}`;
+
+  let totalCaptured=0, sumDiffAmt=0;
+
+  for(const it of items){
+    const {p, may, ref, val, hasStored} = it;
     const key="pv_"+p.id;
-    const val=saved[p.id]!=null?saved[p.id]:ref;
     const card=document.createElement("div");card.className="card";
-    const c1=document.createElement("div");
-    c1.innerHTML="<div class='name'></div><div class='ref'></div>";
-    c1.querySelector(".name").textContent=p.name;
-    c1.querySelector(".ref").textContent=`Ref. hoy estimado: $${ref.toFixed(1)}/kg · mayoreo $${may.toFixed(1)}/kg`;
-    const c2=document.createElement("div");
-    c2.innerHTML="<label class='inp'>Tu precio $/kg</label><input type='number' min='0' step='0.5'><div class='err'></div>";
-    const inp=c2.querySelector("input");inp.value=val;inp.id=key;
-    const err=c2.querySelector(".err");
-    const c3=document.createElement("div");
-    card.append(c1,c2,c3);
+
+    // Top: name + badge
+    const top=document.createElement("div");top.className="card-top";
+    const info=document.createElement("div");
+    info.innerHTML=`<div class='name'>${p.name}</div><div class='ref'>Ref. mercado: $${ref.toFixed(1)}/kg (mayoreo $${may.toFixed(1)})</div>`;
+    top.append(info);
+
+    // Input row with clear button
+    const mid=document.createElement("div");
+    mid.innerHTML=`
+      <div class='input-row'>
+        <input type='number' inputmode='decimal' min='0' step='0.5' placeholder='Tu precio $/kg' value='${hasStored?val:""}' id='${key}'>
+        <button class='clear-btn' title='Borrar'>&times;</button>
+      </div>
+      <div class='err'></div>
+    `;
+    const inp=mid.querySelector("input");
+    const clr=mid.querySelector(".clear-btn");
+    const err=mid.querySelector(".err");
+
+    // Bottom comparison result
+    const bot=document.createElement("div");bot.className="card-bot";
+
     const update=()=>{
-      const price=parseFloat(inp.value);
-      if(!(price>0))err.textContent="Ingresa un precio mayor a 0.";
-      else if(price>ref*3||price<ref*0.2)err.textContent="¿Seguro? Revisa el precio, está muy fuera de rango.";
-      else err.textContent="";
-      const [label,cls]=classify(price,ref);
-      if(!(price>0)){
-        c3.innerHTML=`<span class='badge ${cls}'>${label}</span><div class='small'>Captura tu precio para comparar</div>`;
-      } else {
-        const diff=price-ref, dp=ref?diff/ref*100:0;
-        const dm=price-may, dmp=may?dm/may*100:0;
-        const pct=percentile(price,p.med,m);
-        c3.innerHTML=`<span class='badge ${cls}'>${label}</span><div class='diff'>${fmt(dp)}% · ${fmt(diff)} $/kg vs mercado</div><div class='small'>vs mayoreo: ${fmt(dmp)}% · ${fmt(dm)} $/kg<br>p${Math.round(pct)} del histórico estimado</div>`;
+      const raw=inp.value.trim();
+      const price=parseFloat(raw);
+      clr.style.display = raw.length > 0 ? "block" : "none";
+
+      if(raw==="" || isNaN(price)){
+        bot.innerHTML=`<span class='badge n'>Sin capturar</span><div class='small'>Ingresa tu precio en el súper o tianguis</div>`;
+        if(saved[p.id]!=null){delete saved[p.id]; localStorage.setItem("pv_prices",JSON.stringify(saved));}
+        updateCartSummary();
+        return;
       }
-      if(price>0){saved[p.id]=price;localStorage.setItem("pv_prices",JSON.stringify(saved));}
+      if(!(price>0)){
+        err.textContent="Ingresa un precio mayor a 0.";
+        bot.innerHTML=`<span class='badge r'>Inválido</span>`;
+        updateCartSummary();
+        return;
+      }
+      if(price>ref*3||price<ref*0.2){
+        err.textContent="¿Seguro? Revisa el precio, está muy fuera de rango.";
+      } else {
+        err.textContent="";
+      }
+      
+      const [label,cls]=classify(price,ref);
+      const diff=price-ref, dp=ref?diff/ref*100:0;
+      const dm=price-may, dmp=may?dm/may*100:0;
+      const pct=percentile(price,p.med,m);
+
+      totalCaptured++;
+      sumDiffAmt += diff;
+
+      bot.innerHTML=`
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class='badge ${cls}'>${label}</span>
+          <span class='diff ${cls}'>${fmt(dp)}% · ${fmt(diff)} $/kg</span>
+        </div>
+        <details class='card-details'>
+          <summary>Ver detalles (mayoreo $${may.toFixed(1)} · p${Math.round(pct)} histórico)</summary>
+          <div class='small' style='margin-top:4px'>vs mayoreo: ${fmt(dmp)}% (${fmt(dm)} $/kg) · percentil histórico p${Math.round(pct)}</div>
+        </details>
+      `;
+      saved[p.id]=price;
+      localStorage.setItem("pv_prices",JSON.stringify(saved));
+      updateCartSummary();
     };
+
+    clr.onclick=()=>{
+      inp.value="";
+      if(saved[p.id]!=null){delete saved[p.id]; localStorage.setItem("pv_prices",JSON.stringify(saved));}
+      update();
+    };
+
     inp.addEventListener("input",update);
     update();
+
+    card.append(top,mid,bot);
     cards.append(card);
   }
+
+  if(!items.length){
+    cards.innerHTML=`<p class="small" style="padding:16px 4px;text-align:center">No hay productos que coincidan con la búsqueda o filtro.</p>`;
+  }
+  updateCartSummary();
+}
+
+function updateCartSummary(){
+  const saved=JSON.parse(localStorage.getItem("pv_prices")||"{}");
+  const keys=Object.keys(saved).filter(k=>saved[k]>0);
+  const cart=$("floatingCart");
+  if(!keys.length){
+    cart.style.display="none";
+    return;
+  }
+  let totalDiff=0;
+  const m=D.markup;
+  for(const k of keys){
+    const id=k.replace("pv_","");
+    const p=D.data.products.find(x=>x.id===id);
+    if(p){
+      const may=lastValue(p.med);
+      if(may!=null){
+        const ref=may*m;
+        totalDiff+=(saved[k]-ref);
+      }
+    }
+  }
+  const avgDiff = totalDiff / keys.length;
+  cart.style.display="flex";
+  $("cartCount").textContent=`🛒 ${keys.length} ${keys.length===1?"producto":"productos"} con precio`;
+  $("cartDiff").innerHTML=`Diferencia promedio: <b>${fmt(avgDiff)} $/kg</b>`;
 }
 
 function renderChart(){
@@ -240,9 +375,21 @@ function init(){
   $("tabChart").onclick=()=>{setTab("Chart");renderChart();};
   $("showPublic").onchange=renderChart;
   $("product").onchange=renderChart;
+  $("filter").addEventListener("input",e=>{D.filter=e.target.value;renderCards();});
+  
+  document.querySelectorAll(".chip").forEach(btn=>{
+    btn.onclick=()=>{
+      document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+      btn.classList.add("on");
+      D.chip=btn.getAttribute("data-chip");
+      renderCards();
+    };
+  });
+
   fetch("./data/resumen.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(data=>{
     D.data=data;
     $("mDate").textContent=data.last_date||"—";
+    $("mDateLabel").textContent=`Última fecha (${daysAgoLabel(data.last_date)})`;
     $("mCount").textContent=data.products.length;
     $("foot").textContent=`Fuente: SNIIM/SE (mayoreo). Rango: ${data.min_date} a ${data.last_date}. 'Mercado estimado' = mayoreo x ${D.markup.toFixed(2)} (heurística, no es precio observado). Actualizado: ${data.updated_at}.`;
     $("product").innerHTML=data.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
@@ -255,8 +402,9 @@ function setTab(name){
     $("tab"+t).classList.toggle("on",t===name);
     $("pane"+t).classList.toggle("on",t===name);
   }
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-init();
+window.addEventListener("DOMContentLoaded",init);
 </script>
 </body>
 </html>

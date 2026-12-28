@@ -15,20 +15,33 @@ DB_PATH = Path("data/precios.sqlite")
 DEFAULT_MARKUP = 1.35
 
 NAMES = {
-    "aguacate": "Aguacate",
-    "calabacita": "Calabacita",
-    "cebolla": "Cebolla",
-    "chile_jalapeno": "Chile jalapeño",
-    "chile_serrano": "Chile serrano",
-    "jitomate": "Jitomate",
-    "limon": "Limón",
-    "manzana": "Manzana",
-    "naranja": "Naranja",
-    "nopal": "Nopal",
-    "papa": "Papa",
-    "pepino": "Pepino",
-    "platano": "Plátano",
-    "zanahoria": "Zanahoria",
+    "aguacate": "🥑 Aguacate",
+    "calabacita": "🥒 Calabacita",
+    "cebolla": "🧅 Cebolla",
+    "champinon": "🍄 Champiñón",
+    "chile_jalapeno": "🌶️ Chile jalapeño",
+    "chile_morron": "🫑 Chile morrón",
+    "chile_serrano": "🌶️ Chile serrano",
+    "cilantro": "🌿 Cilantro",
+    "col": "🥬 Col",
+    "coliflor": "🥦 Coliflor",
+    "durazno": "🍑 Durazno",
+    "espinaca": "🥬 Espinaca",
+    "jitomate": "🍅 Jitomate",
+    "lechuga": "🥬 Lechuga",
+    "limon": "🍋 Limón",
+    "mandarina": "🍊 Mandarina",
+    "mango": "🥭 Mango",
+    "manzana": "🍎 Manzana",
+    "melon": "🍈 Melón",
+    "naranja": "🍊 Naranja",
+    "nopal": "🌵 Nopal",
+    "papa": "🥔 Papa",
+    "papaya": "🧡 Papaya",
+    "pepino": "🥒 Pepino",
+    "pera": "🍐 Pera",
+    "platano": "🍌 Plátano",
+    "zanahoria": "🥕 Zanahoria",
 }
 
 st.set_page_config(page_title="Precios verduras MX", page_icon="🥬", layout="wide")
@@ -161,8 +174,17 @@ with st.expander("Ajustes", expanded=False):
     st.caption("Referencia: comparativos Profeco/CEDA muestran menudeo ~10-45% arriba de central; verdulerías usan margen bruto ~35-50% con merma. Ajusta según tu zona.")
     st.caption("Semáforo vs precio al mercado estimado: Barato < 0%, Normal 0-20%, Caro 20-35%, Muy caro > 35%.")
 
+def days_ago_label(last_date_str: str) -> str:
+    d = pd.to_datetime(last_date_str).date()
+    n = (pd.Timestamp.today().date() - d).days
+    if n <= 0:
+        return "hoy"
+    if n == 1:
+        return "hace 1 día"
+    return f"hace {n} días"
+
 c1, c2, c3 = st.columns(3)
-c1.metric("Última fecha", last_date)
+c1.metric(f"Última fecha ({days_ago_label(last_date)})", last_date)
 c2.metric("Productos", f"{df['product_canon'].nunique()}")
 c3.metric("Factor mercado", f"x{markup:.2f}")
 
@@ -170,6 +192,35 @@ tab1, tab2 = st.tabs(["Comparar mi precio", "Gráficas"])
 
 with tab1:
     latest = latest_medians(df, markup)
+    fcol, scol, dcol = st.columns([1.2, 1, 1])
+    with fcol:
+        filtro = st.text_input("Filtrar producto", placeholder="Ej. lim, chile...")
+    with scol:
+        sort_by = st.selectbox("Ordenar por", ["Nombre", "Más barato (vs mercado)", "Más caro (vs mercado)", "Mayor % diferencia"])
+    with dcol:
+        st.markdown("<div class='c1' style='padding-top:2rem'>Escribe tu precio por kg</div>", unsafe_allow_html=True)
+
+    if filtro:
+        f = filtro.lower()
+        latest = latest[latest["product"].str.lower().str.contains(f, na=False) | latest["product_canon"].str.lower().str.contains(f, na=False)]
+    # compute diff for sorting
+    latest = latest.copy()
+    latest["_diff_pct"] = ((latest["mercado_hoy"] - latest["mercado_hoy"]) ) # placeholder
+    # we need current comparison; use reference market price as baseline for sort by "cheapness" only makes sense with input,
+    # but we can sort by reference market price or by name. Better: sort by name or by market price per kg.
+    # Actually "más baratas por kilo" means lowest market/ref price.
+    latest["_ref"] = latest["mercado_hoy"]
+    if sort_by == "Nombre":
+        latest = latest.sort_values("product")
+    elif sort_by == "Más barato (vs mercado)":
+        latest = latest.sort_values(["mercado_hoy", "product"], ascending=[True, True])
+    elif sort_by == "Más caro (vs mercado)":
+        latest = latest.sort_values(["mercado_hoy", "product"], ascending=[False, True])
+    elif sort_by == "Mayor % diferencia":
+        # without per-row input state, sort by market/wholesale spread as proxy
+        latest["_spread"] = ((latest["mercado_hoy"] - latest["mediana_hoy"]) / latest["mediana_hoy"]).fillna(0)
+        latest = latest.sort_values(["_spread", "product"], ascending=[False, True])
+
     st.markdown("<div class='c1'>Producto · Tu precio ($/kg) · Resultado vs mercado</div>", unsafe_allow_html=True)
     for _, row in latest.iterrows():
         canon = row["product_canon"]
