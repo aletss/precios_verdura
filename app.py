@@ -46,6 +46,13 @@ NAMES = {
     "ajo": "🧄 Ajo",
     "guayaba": "🍈 Guayaba",
     "camote": "🍠 Camote",
+    "tomate_verde": "🟢 Tomate verde",
+    "pina": "🍍 Piña",
+    "sandia": "🍉 Sandía",
+    "fresa": "🍓 Fresa",
+    "jicama": "🥔 Jícama",
+    "brocoli": "🥦 Brócoli",
+    "toronja": "🍊 Toronja",
 }
 
 st.set_page_config(page_title="Precios verduras MX", page_icon="🥬", layout="wide")

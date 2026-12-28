@@ -40,6 +40,13 @@ PRODUCT_NAMES = {
     "ajo": "🧄 Ajo",
     "guayaba": "🍈 Guayaba",
     "camote": "🍠 Camote",
+    "tomate_verde": "🟢 Tomate verde",
+    "pina": "🍍 Piña",
+    "sandia": "🍉 Sandía",
+    "fresa": "🍓 Fresa",
+    "jicama": "🥔 Jícama",
+    "brocoli": "🥦 Brócoli",
+    "toronja": "🍊 Toronja",
 }
 
 QUANTILES = {"p05": 0.05, "p25": 0.25, "p75": 0.75, "p95": 0.95}

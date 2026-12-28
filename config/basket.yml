@@ -62,4 +62,18 @@ products:
   - canonical: guayaba
     terms: ["Guayaba - Primera"]
   - canonical: camote
-    terms: ["Camote morado - Primera", "Camote amarillo - Primera"]
+    terms: ["Camote - Primera"]
+  - canonical: tomate_verde
+    terms: ["Tomate Verde - Primera"]
+  - canonical: pina
+    terms: ["Piña mediana - Primera", "Piña grande - Primera"]
+  - canonical: sandia
+    terms: ["Sandía Rayada - Primera"]
+  - canonical: fresa
+    terms: ["Fresa - Primera"]
+  - canonical: jicama
+    terms: ["Jícama - Primera", "Jícama mediana - Primera"]
+  - canonical: brocoli
+    terms: ["Brócoli - Primera"]
+  - canonical: toronja
+    terms: ["Toronja Blanca - Primera", "Toronja Roja - Primera"]
