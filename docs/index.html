@@ -150,6 +150,7 @@ function renderCards(){
   const d=D.data, m=D.markup, cards=$("cards");
   cards.innerHTML="";
   const saved=JSON.parse(localStorage.getItem("pv_prices")||"{}");
+  const q=norm(D.filter);
   let items=d.products.map(p=>{
     const may=lastValue(p.med);
     if(may==null) return null;
